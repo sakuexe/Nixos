@@ -68,7 +68,6 @@
   environment.systemPackages = with pkgs; [
     fastfetch
     tmux
-    vscode
     blender
     wineWow64Packages.stable
   ];
