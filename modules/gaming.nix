@@ -24,6 +24,9 @@
     programs.steam.enable = true;
     programs.steam.remotePlay.openFirewall = true;
     programs.steam.localNetworkGameTransfers.openFirewall = true;
+    # GE-Proton: community Proton build with extra game fixes (protonfixes),
+    # newer wine/dxvk/vkd3d. Select it per game in Properties -> Compatibility
+    programs.steam.extraCompatPackages = [ pkgs.proton-ge-bin ];
 
     # Use these in steam by setting launch options:
     # mangohud %command%
