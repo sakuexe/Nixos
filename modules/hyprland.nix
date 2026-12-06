@@ -2,19 +2,40 @@
   config,
   lib,
   pkgs,
+  inputs,
   ...
 }:
 
 {
+  # only declares programs.noctalia options, does nothing until enabled below
+  imports = [ inputs.noctalia.nixosModules.default ];
+
   options.hyprland = {
     enable = lib.mkEnableOption "enables hyprland and the hyprland specific programs";
+    # the config lives in dotfiles/noctalia (linked by homemodules/dotfiles.nix)
+    noctalia.enable = lib.mkEnableOption "noctalia shell (bar, launcher, notifications, wallpaper)";
   };
 
   config = lib.mkIf config.hyprland.enable {
+    programs.noctalia = lib.mkIf config.hyprland.noctalia.enable {
+      enable = true;
+      # started by graphical-session.target, which uwsm brings up
+      systemd.enable = true;
+      # networkmanager, bluetooth, upower and power-profiles-daemon for the widgets
+      recommendedServices.enable = true;
+    };
+
+    # prebuilt noctalia, only hits because the input does not follow our nixpkgs
+    nix.settings = lib.mkIf config.hyprland.noctalia.enable {
+      extra-substituters = [ "https://noctalia.cachix.org" ];
+      extra-trusted-public-keys = [
+        "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
+      ];
+    };
+
     # enable hyprland
     programs.hyprland.enable = true;
     programs.hyprland.withUWSM = true;
-    services.blueman.enable = true;
 
     services.displayManager.defaultSession = lib.mkForce "hyprland-uwsm";
 

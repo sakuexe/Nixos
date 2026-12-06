@@ -20,6 +20,7 @@
   docker.enable = true;
   nvidia.enable = true;
   hyprland.enable = true;
+  hyprland.noctalia.enable = true;
   flatpak.enable = true;
   syncthing.enable = true;
 

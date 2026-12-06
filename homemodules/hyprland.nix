@@ -11,30 +11,19 @@
 
   config = lib.mkIf config.hyprland.enable {
     # hyprland ricing dependencies
+    # the bar, wallpaper, notifications, clipboard, power menu and screenshots
+    # come from noctalia (modules/hyprland.nix)
     home.packages = with pkgs; [
-      waybar # statusbar
-      # rofi-wayland # launcher
       fuzzel # launcher (testing for now)
-      hyprpaper # wallpaper
-      nwg-bar # power menu
       nautilus
       gsettings-qt
 
       # system controls
-      cliphist # clipboard manager
       playerctl # cli audio controls
       pavucontrol
 
-      # screenshot stuff
-      grim # take the screenshot
-      slurp # capture a region of the screen
-      satty # quick editor for the screenshot
-
       # images
       eog
-
-      # widgets
-      eww
     ];
 
     home.pointerCursor = {
