@@ -21,6 +21,7 @@
   nvidia.enable = true;
   hyprland.enable = true;
   hyprland.noctalia.enable = true;
+  hyprland.noctalia.greeter.enable = true;
   flatpak.enable = true;
   syncthing.enable = true;
 
