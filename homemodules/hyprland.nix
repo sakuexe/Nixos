@@ -14,7 +14,6 @@
     # the bar, wallpaper, notifications, clipboard, power menu and screenshots
     # come from noctalia (modules/hyprland.nix)
     home.packages = with pkgs; [
-      fuzzel # launcher (testing for now)
       nautilus
       gsettings-qt
 
@@ -25,6 +24,11 @@
       # images
       eog
     ];
+
+    # ~/.local/share/noctalia/plugins is noctalia's built-in local plugin source.
+    # the whole folder is linked, so new plugins in dotfiles show up without a rebuild
+    xdg.dataFile."noctalia/plugins".source =
+      config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/Nixos/dotfiles/noctalia/plugins";
 
     home.pointerCursor = {
       enable = true;
