@@ -23,11 +23,6 @@
       inputs.home-manager.follows = "home-manager";
     };
 
-    # desktop shell for hyprland (bar, launcher, notifications, wallpaper)
-    # no nixpkgs follows on purpose: overriding it breaks the noctalia.cachix.org cache hits.
-    # the cachix branch only points at commits that CI has already built and pushed
-    noctalia.url = "github:noctalia-dev/noctalia/cachix";
-
     nixos-wsl = {
       url = "github:nix-community/NixOS-WSL/main";
       inputs.nixpkgs.follows = "nixpkgs";
