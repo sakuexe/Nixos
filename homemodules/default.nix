@@ -28,6 +28,8 @@
     settings = {
       user.name = userSettings.description;
       user.email = userSettings.email;
+      rebase.autoStash = true;
+      pull.rebase = true;
     };
     signing.format = null;
   };
